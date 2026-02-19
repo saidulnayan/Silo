@@ -1,0 +1,48 @@
+
+/* Fixes scrolling and height */
+#prompt { 
+    scrollbar-width: thin; 
+    scrollbar-color: #4b5563 transparent;
+    overflow-y: auto !important; /* Forces mouse wheel support */
+}
+
+/* ---------------- Sidebar ---------------- */
+.sidebar {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 200px;
+    height: 100%;
+    background: #1f2937;
+    color: white;
+    padding-top: 20px;
+    transition: transform 0.3s ease;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.menu-btn {
+    font-size: 22px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    position: fixed;
+    left:220px;
+
+}
+
+.sidebar.hidden {
+    transform: translateX(-100%);
+}
+
+/* ---------------- Main Content ---------------- */
+#chat-window {
+    transition: margin-left 0.3s ease;
+    margin-left: 240px;
+    margin-top: 0px;
+    padding: 20px;
+}
+
+.sidebar.hidden + #chat-window {
+    margin-left: 25px !important;
+}
